@@ -4,14 +4,18 @@
   "type": "module",
   "description": "Backend for Hospital Management System",
   "main": "server.js",
-"devDependencies": {
-    "cross-env": "^7.0.3"
+  "devDependencies": {
+    "cross-env": "^7.0.3",
+    "nodemon": "^3.1.14",
+    "eslint": "^8.57.0"
   },
   "scripts": {
+    "lint": "eslint . --ext .js,.jsx",
+    "prebuild": "npm run lint -- --fix",
     "dev": "nodemon backend/server.js",
--    "build": "npm install && npm install --prefix frontend && set CI=false && npm run build --prefix frontend",
-+    "build": "npm install && npm install --prefix frontend && cross-env CI=false npm run build --prefix frontend",
-    "start": "node backend/server.js"
+    "build": "npm install && npm install --prefix frontend && cross-env CI=false npm run build --prefix frontend",
+    "start": "node backend/server.js",
+    "postinstall": "node scripts/check-versions.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
@@ -23,8 +27,5 @@
     "jsonwebtoken": "^9.0.0",
     "mongoose": "^7.0.3",
     "morgan": "^1.10.0"
-  },
-  "devDependencies": {
-    "nodemon": "^3.1.14"
   }
 }
