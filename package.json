@@ -4,9 +4,13 @@
   "type": "module",
   "description": "Backend for Hospital Management System",
   "main": "server.js",
+"devDependencies": {
+    "cross-env": "^7.0.3"
+  },
   "scripts": {
     "dev": "nodemon backend/server.js",
-    "build": "npm install && npm install --prefix frontend && npm run build --prefix frontend",
+-    "build": "npm install && npm install --prefix frontend && set CI=false && npm run build --prefix frontend",
++    "build": "npm install && npm install --prefix frontend && cross-env CI=false npm run build --prefix frontend",
     "start": "node backend/server.js"
   },
   "dependencies": {
